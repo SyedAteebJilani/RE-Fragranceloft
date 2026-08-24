@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Women | Fragrance Loft - Pakistan's Premium Fragrance Destination</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/women.css">
+</head>
+<body>
+
+  <!-- Top Announcement Banner -->
+  <div class="top-banner">
+    <i data-lucide="sparkles" class="banner-icon"></i>
+    <span>Redefining Pakistani Niche Perfumery • Complimentary Overnight Dispatch</span>
+  </div>
+
+  <!-- Sticky Luxury Navbar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <a href="/">
+          <span class="logo-title">Fragrance Loft</span>
+          <span class="logo-subtitle">Maison de Parfum</span>
+        </a>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about.html" class="nav-item">About Us</a>
+        <a href="/unisex.html" class="nav-item">For Unisex</a>
+        <a href="/women.html" class="nav-item active">For Women</a>
+        <a href="/men.html" class="nav-item">For Men</a>
+        <a href="/about.html#story" class="nav-item">Our Story</a>
+      </nav>
+
+      <!-- Navbar Actions (Cart + Hamburger) -->
+      <div class="navbar-actions">
+        <button class="cart-trigger-btn" id="cart-trigger-btn" aria-label="Open Shopping Bag">
+          <i data-lucide="shopping-bag" class="icon-bag"></i>
+          <span class="cart-counter" id="navbar-cart-count">0</span>
+        </button>
+        <button class="mobile-menu-trigger" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <i data-lucide="menu" class="icon-menu"></i>
+          <i data-lucide="x" class="icon-close hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav class="mobile-nav-links">
+        <a href="/" class="mobile-nav-item">Home</a>
+        <a href="/about.html" class="mobile-nav-item">About Us</a>
+        <a href="/unisex.html" class="mobile-nav-item">For Unisex</a>
+        <a href="/women.html" class="mobile-nav-item active">For Women</a>
+        <a href="/men.html" class="mobile-nav-item">For Men</a>
+        <a href="/about.html#story" class="mobile-nav-item">Our Story</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero Carousel Section -->
+  <section class="hero-carousel-section">
+    <div class="carousel-container" id="hero-carousel">
+      <!-- Slide 1 -->
+      <div class="carousel-slide active" data-index="0">
+        <div class="carousel-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1600&q=80')"></div>
+        <div class="carousel-content">
+          <span class="carousel-tag">Scent of Imperial Majesty</span>
+          <h1 class="carousel-title">Rosa Damascena</h1>
+          <p class="carousel-description">An olfactory tribute to ancient courtly grandeur. Turkish delight and fresh crimson petals suspended in warm cashmere and sweet amber resins.</p>
+          <div class="carousel-cta">
+            <a href="#women-marketplace" class="btn btn-luxury">Explore the Collection</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-slide" data-index="1">
+        <div class="carousel-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1588405748373-122b2321bc31?auto=format&fit=crop&w=1600&q=80')"></div>
+        <div class="carousel-content">
+          <span class="carousel-tag">Velvet Jasmine Clouds</span>
+          <h1 class="carousel-title">Chambeli Silk</h1>
+          <p class="carousel-description">The pure, dewy essence of royal Pakistani Chambeli blooming at twilight. Wrapped in white peach nectar and clean, warm musk.</p>
+          <div class="carousel-cta">
+            <a href="#women-marketplace" class="btn btn-luxury">Discover Chambeli</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-slide" data-index="2">
+        <div class="carousel-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=1600&q=80')"></div>
+        <div class="carousel-content">
+          <span class="carousel-tag">The Midnight Mystery</span>
+          <h1 class="carousel-title">Orchid Nuit</h1>
+          <p class="carousel-description">A bold, dark, and seductive masterpiece. Rare black orchid, dark chocolate truffle, and sacred ambergris incense.</p>
+          <div class="carousel-cta">
+            <a href="#women-marketplace" class="btn btn-luxury">Reveal the Scent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-arrow prev" id="carousel-prev" aria-label="Previous Slide">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button class="carousel-arrow next" id="carousel-next" aria-label="Next Slide">
+        <i data-lucide="chevron-right"></i>
+      </button>
+
+      <!-- Pagination dots -->
+      <div class="carousel-dots" id="carousel-dots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Discover Your Signature Scent (Luxury Editorial) -->
+  <section class="editorial-section" id="discover-signature">
+    <div class="section-container">
+      <div class="editorial-grid">
+        <div class="editorial-content">
+          <span class="section-tag">The Sovereign Aura</span>
+          <h2 class="section-title">An Extension of Identity</h2>
+          <div class="title-separator"></div>
+          <p class="editorial-desc">
+            A premium perfume is not merely a cosmetic accessory—it is an invisible armor, an intimate projection of confidence, mood, and personal story. It lingers in memory long after you have left the room.
+          </p>
+          <p class="editorial-desc">
+            Our curated Women's Collection is designed in collaboration with Pakistan's premier niche fragrance houses. Rejecting artificial shortcuts, we utilize cold-pressed floral absolutes, vintage spices, and smooth balsamic clays. These high-sillage compositions morph over skin to create a highly refined trail that withstands hot climates with grace.
+          </p>
+          <div class="quote-card">
+            <p class="quote-text">
+              "Scent is the most intense form of memory, an emotional signature that binds style and space together."
+            </p>
+            <span class="quote-author">— Maison de Parfum, Atelier Director</span>
+          </div>
+        </div>
+        <div class="editorial-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80" alt="Luxury fragrance vial and petals" class="editorial-img" referrerPolicy="no-referrer">
+          <div class="editorial-badge">Est. 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Women's Fragrance Guide (Educational Segment) -->
+  <section class="guide-section">
+    <div class="section-container text-center">
+      <span class="section-tag">Aromatic Curation</span>
+      <h2 class="section-title text-dark">The Women's Olfactory Spectrum</h2>
+      <p class="section-subtitle">Understanding the emotional personality behind our master-blended sillage families.</p>
+      <div class="title-separator centered"></div>
+
+      <div class="guide-grid">
+        <!-- Family 1: Floral -->
+        <div class="guide-card">
+          <div class="family-icon-box">
+            <i data-lucide="flower"></i>
+          </div>
+          <h3 class="family-title">Floral</h3>
+          <p class="family-desc">
+            The heart of feminine perfumery. Ranging from dewy, green garden blossoms to thick, opulent nocturnal petals like Jasmine Chambeli, Rose, and Velvet Gardenia.
+          </p>
+          <span class="family-vibe">Vibe: Romantic, Radiant, Timeless</span>
+        </div>
+
+        <!-- Family 2: Fruity -->
+        <div class="guide-card">
+          <div class="family-icon-box">
+            <i data-lucide="citrus"></i>
+          </div>
+          <h3 class="family-title">Fruity</h3>
+          <p class="family-desc">
+            Sparkling energy driven by succulent garden fruits. Infused with sweet cherry blossom, wild plum, white nectarines, and zesty citrus accents for brightness.
+          </p>
+          <span class="family-vibe">Vibe: Effervescent, Joyful, Modern</span>
+        </div>
+
+        <!-- Family 3: Sweet -->
+        <div class="guide-card">
+          <div class="family-icon-box">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <h3 class="family-title">Sweet</h3>
+          <p class="family-desc">
+            Decadent, mouth-watering compositions known as gourmands. Built around toasted caramel, bourbon vanilla pods, roasted tonka beans, and warm honey drips.
+          </p>
+          <span class="family-vibe">Vibe: Cozy, Seductive, Indulgent</span>
+        </div>
+
+        <!-- Family 4: Oriental -->
+        <div class="guide-card">
+          <div class="family-icon-box">
+            <i data-lucide="sunset"></i>
+          </div>
+          <h3 class="family-title">Oriental</h3>
+          <p class="family-desc">
+            Warm, dramatic, and intensely mysterious. Showcasing precious amber resins, crimson Kashmiri saffron, pink peppercorns, and rich patchouli base notes.
+          </p>
+          <span class="family-vibe">Vibe: Bold, Mysterious, Luxurious</span>
+        </div>
+
+        <!-- Family 5: Fresh -->
+        <div class="guide-card">
+          <div class="family-icon-box">
+            <i data-lucide="wind"></i>
+          </div>
+          <h3 class="family-title">Fresh</h3>
+          <p class="family-desc">
+            Crisp, clean, and airy accords that recreate early morning dew, rain-soaked grass, green tea leaves, and cooling marine currents for optimal summer lift.
+          </p>
+          <span class="family-vibe">Vibe: Crisp, Clean, Invigorating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Shopping Arena (Sticky Header, Search, Filter & Grid) -->
+  <section class="marketplace-section" id="women-marketplace">
+    <div class="section-container">
+      
+      <!-- Marketplace Header Title -->
+      <div class="marketplace-header text-center">
+        <span class="marketplace-tag">The Digital Atelier</span>
+        <h2 class="marketplace-title">For Women Collection</h2>
+        <p class="marketplace-subtitle">Artisanal masterpieces crafted with pride in Pakistan, backed by our 100% authenticity decree.</p>
+        <div class="title-separator centered"></div>
+      </div>
+
+      <!-- Sticky Shopping Filter Controls -->
+      <div class="sticky-controls-bar">
+        
+        <!-- Search bar wrapper -->
+        <div class="search-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="women-search-input" placeholder="Search by note, brand, or name... (e.g. Saffron, Chambeli, Rose)" aria-label="Search perfumes">
+          <button id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <!-- Filter Grid controls -->
+        <div class="filter-controls-grid">
+          <!-- Filter Brand -->
+          <div class="filter-item-col">
+            <label for="filter-brand-select" class="filter-label">House Brand</label>
+            <select id="filter-brand-select" class="filter-select">
+              <option value="all">All Luxury Brands</option>
+              <option value="maison de parfum">Maison de Parfum</option>
+              <option value="colish pakistan">Colish Pakistan</option>
+              <option value="boutique de royal">Boutique De Royal</option>
+              <option value="fragrance loft atelier">Fragrance Loft Atelier</option>
+              <option value="scent you">Scent You</option>
+              <option value="atelier de jamil">Atelier de Jamil</option>
+            </select>
+          </div>
+
+          <!-- Filter Family -->
+          <div class="filter-item-col">
+            <label for="filter-family-select" class="filter-label">Fragrance Family</label>
+            <select id="filter-family-select" class="filter-select">
+              <option value="all">All Scent Families</option>
+              <option value="floral">Floral</option>
+              <option value="fruity">Fruity</option>
+              <option value="sweet">Sweet</option>
+              <option value="oriental">Oriental</option>
+              <option value="fresh">Fresh</option>
+            </select>
+          </div>
+
+          <!-- Filter Price -->
+          <div class="filter-item-col">
+            <label for="filter-price-select" class="filter-label">Max Price</label>
+            <select id="filter-price-select" class="filter-select">
+              <option value="all">Any Price</option>
+              <option value="8000">Under Rs. 8,000</option>
+              <option value="10000">Under Rs. 10,000</option>
+              <option value="12000">Under Rs. 12,000</option>
+            </select>
+          </div>
+
+          <!-- Sort options -->
+          <div class="filter-item-col">
+            <label for="sort-select" class="filter-label">Sort Order</label>
+            <select id="sort-select" class="filter-select">
+              <option value="featured">Featured Curation</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Rating: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Stats & Reset button -->
+        <div class="filter-status-row">
+          <p class="filter-results-text" id="filter-results-count">Showing 10 masterpieces</p>
+          <button id="reset-filters-btn" class="reset-filters-btn hidden">
+            <span>Reset Filters</span>
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 5: Highlight Showcase / Featured Showcase Card -->
+      <div class="featured-showcase-card" id="highlight-showcase">
+        <div class="showcase-badge">FLAGSHIP CURATION</div>
+        <div class="showcase-grid">
+          <div class="showcase-img-container">
+            <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=900&q=80" alt="Rosa Damascena flagship perfume" class="showcase-img" referrerPolicy="no-referrer">
+          </div>
+          <div class="showcase-content">
+            <span class="showcase-tag">Extrait de Parfum • Elite Concentration</span>
+            <h3 class="showcase-title">Rosa Damascena</h3>
+            <span class="showcase-brand">Maison de Parfum</span>
+            
+            <p class="showcase-desc">
+              "An opulent, magnificent tribute to imperial fields of crimson damask roses in full bloom. Fresh, dew-covered rose absolute blends with lychee, spicy cardamom, and cold incense, before settling into a spectacular, lingering drydown of warm vanilla beans, ambergris, and soft velvet cashmeran."
+            </p>
+            
+            <div class="showcase-notes-grid">
+              <div class="note-box"><strong>Top Notes:</strong> Damascus Rose, Lychee, Cardamom</div>
+              <div class="note-box"><strong>Heart Notes:</strong> Patchouli, White Tuberose, Saffron</div>
+              <div class="note-box"><strong>Base Notes:</strong> Ambergris, Bourbon Vanilla, Cashmeran</div>
+            </div>
+
+            <div class="showcase-footer">
+              <div class="showcase-pricing">
+                <span class="old-price">Rs. 9,800</span>
+                <span class="current-price font-semibold">Rs. 8,330</span>
+                <span class="discount-pill">15% OFF</span>
+              </div>
+              <button class="btn btn-luxury add-to-cart-trigger" data-id="rosa-damascena">
+                <i data-lucide="shopping-bag"></i>
+                <span>Add to Bag</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Luxury Product Grid -->
+      <div class="product-grid" id="women-products-grid">
+        <!-- Dynamic cards are injected here -->
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Unlocking luxury olfactory collection...</p>
+        </div>
+      </div>
+
+      <!-- No products match search error state -->
+      <div id="no-products-match" class="no-match-state hidden">
+        <i data-lucide="frown" class="no-match-icon"></i>
+        <h3>No Masterpieces Found</h3>
+        <p>No women's fragrance matches your current search terms or filter combinations. Please try refining your criteria.</p>
+        <button class="btn btn-luxury" id="no-match-reset-btn">Reset All Filters</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 7: Need More Help? (Luxury Redirect Card to About Page) -->
+  <section class="help-section">
+    <div class="section-container">
+      <div class="help-card">
+        <div class="help-card-border"></div>
+        <div class="help-card-content text-center">
+          <span class="help-tag">Bespoke Guidance</span>
+          <h2 class="help-title">Seeking Your Perfect Scent Profile?</h2>
+          <p class="help-desc">
+            Choosing a scent is an intimate ritual. If you want to learn more about our master curators, our strict originality guarantees, or how we formulate sillage to withstand the South Asian climate, we invite you to read our heritage story.
+          </p>
+          <div class="help-cta-group">
+            <a href="/about.html" class="btn btn-luxury">Discover Our Story</a>
+            <a href="/about.html#faq" class="btn btn-outline-white">Read Sillage Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Drawer Shopping Cart (Fully functional synchronized via localStorage) -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <div class="cart-header-title">
+        <i data-lucide="shopping-bag" class="header-bag-icon"></i>
+        <span>Shopping Bag</span>
+        <span class="cart-header-counter" id="cart-drawer-count">(0)</span>
+      </div>
+      <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Free Delivery Promotion Alert -->
+    <div class="cart-promotion-alert">
+      <i data-lucide="sparkles" class="alert-icon"></i>
+      <span>COMPLIMENTARY OVERNIGHT DISPATCH SECURED</span>
+    </div>
+
+    <!-- Items Container -->
+    <div class="cart-items-container" id="cart-items-list">
+      <!-- Injected dynamically -->
+      <div class="empty-cart-state">
+        <i data-lucide="shopping-bag" class="empty-cart-icon"></i>
+        <p class="empty-cart-text">Your luxury shopping bag is empty.</p>
+        <a href="#women-marketplace" class="btn btn-luxury" id="cart-empty-shop-btn">Browse Scents</a>
+      </div>
+    </div>
+
+    <!-- Footer Summary Section -->
+    <div class="cart-drawer-footer">
+      <div class="cart-pricing-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">Rs. 0</span>
+        </div>
+        <div class="summary-row promo-applied hidden" id="promo-row">
+          <span class="text-gold">Boutique Discount (10%)</span>
+          <span id="cart-discount" class="text-gold">-Rs. 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Nationwide Courier Delivery</span>
+          <span class="text-emerald">FREE</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row total-row">
+          <span>Secure Total</span>
+          <span id="cart-total-price" class="font-semibold text-gold">Rs. 0</span>
+        </div>
+      </div>
+
+      <!-- Promo Codes -->
+      <div class="cart-promo-section">
+        <div class="promo-input-group">
+          <input type="text" id="promo-code-input" placeholder="Enter promo code (e.g. GUILD10)" aria-label="Promo code">
+          <button id="apply-promo-btn">Apply</button>
+        </div>
+        <p id="promo-status-msg" class="promo-status"></p>
+      </div>
+
+      <!-- Secure COD Order Checkout CTA -->
+      <div class="cart-checkout-box">
+        <button class="btn btn-checkout" id="checkout-slide-btn">
+          <span>Secure Checkout (Cash on Delivery)</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Shipping Slide-In Panel -->
+      <div class="checkout-form-container" id="checkout-form-container">
+        <div class="form-header">
+          <button id="back-to-cart-btn" class="form-back-btn">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Bag</span>
+          </button>
+          <h4>Secure Dispatch Details</h4>
+        </div>
+        <form id="checkout-shipping-form">
+          <div class="form-group">
+            <label for="shipping-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="shipping-name" required placeholder="Sara Jilani">
+          </div>
+          <div class="form-group">
+            <label for="shipping-phone">Contact Number <span class="required">*</span></label>
+            <input type="tel" id="shipping-phone" required placeholder="03001234567">
+          </div>
+          <div class="form-group">
+            <label for="shipping-address">Delivery Address <span class="required">*</span></label>
+            <textarea id="shipping-address" required placeholder="Suite 402, Block CC, Phase 6 DHA, Lahore"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="shipping-city">City <span class="required">*</span></label>
+            <select id="shipping-city" required>
+              <option value="Lahore">Lahore (Overnight)</option>
+              <option value="Karachi">Karachi (24-48 Hours)</option>
+              <option value="Islamabad">Islamabad (Overnight)</option>
+              <option value="Faisalabad">Faisalabad</option>
+              <option value="Rawalpindi">Rawalpindi</option>
+              <option value="Multan">Multan</option>
+              <option value="Peshawar">Peshawar</option>
+              <option value="Quetta">Quetta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="shipping-notes">Delivery Instructions (Optional)</label>
+            <input type="text" id="shipping-notes" placeholder="Please call before delivery.">
+          </div>
+          <button type="submit" class="btn btn-checkout mt-4" id="submit-checkout-btn">
+            <i data-lucide="shield-check"></i>
+            <span>Confirm Order (Rs. <span id="final-checkout-amount">0</span>)</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success step -->
+      <div class="checkout-success-container" id="checkout-success-container">
+        <i data-lucide="check-circle" class="success-icon"></i>
+        <h3>Order Confirmed!</h3>
+        <p>Your luxury olfactory parcel has been registered. Our atelier team is carefully lining your lacquered box with velvet. Dispatch notification has been queued.</p>
+        <div class="success-details">
+          <span>Payment: Cash on Delivery</span>
+          <span>Delivery timeline: 24-48 hours</span>
+        </div>
+        <button class="btn btn-luxury" id="success-close-btn">Continue Exploring</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+      <div class="footer-brand-grid">
+        <div class="footer-col brand-col">
+          <span class="footer-logo-title">Fragrance Loft</span>
+          <span class="footer-logo-subtitle">Maison de Parfum</span>
+          <p class="brand-bio">
+            Pakistan's premiere artisanal house curating complex, high-sillage olfactory assets. Certified 100% original designer imports, luxury gift unboxing, and nationwide overnight courier service.
+          </p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col links-col">
+          <h4 class="footer-col-title">The House</h4>
+          <ul class="footer-links">
+            <li><a href="/">The Perfumes</a></li>
+            <li><a href="/about.html">Heritage Story</a></li>
+            <li><a href="/#why-choose-us">Our Standards</a></li>
+            <li><a href="/#testimonials">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col links-col">
+          <h4 class="footer-col-title">Assistance & Policy</h4>
+          <ul class="footer-links">
+            <li><a href="/#shipping">Overnight Delivery</a></li>
+            <li><a href="/#returns">Refunds & Exchanges</a></li>
+            <li><a href="/about.html#faq">Sillage & Longevity Guide</a></li>
+            <li><a href="/#secure">Verify Originality</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col contact-col">
+          <h4 class="footer-col-title">The Atelier Studio</h4>
+          <div class="contact-item">
+            <i data-lucide="map-pin"></i>
+            <span>Suite 402, Block CC, Phase 6 DHA,<br>Lahore, Pakistan</span>
+          </div>
+          <div class="contact-item">
+            <i data-lucide="mail"></i>
+            <a href="mailto:support@fragranceloft.pk">support@fragranceloft.pk</a>
+          </div>
+          <div class="contact-item">
+            <i data-lucide="phone"></i>
+            <a href="tel:+923001234567">+92 (300) 123-4567</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Fragrance Loft. Associated with Boutique De Royal. All rights reserved.</p>
+        <p class="badges">COD ACCEPTED • VISA & MASTERCARD SECURED</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP & Lucide Icons Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom JS Script -->
+  <script src="/women.js"></script>
+</body>
+</html>

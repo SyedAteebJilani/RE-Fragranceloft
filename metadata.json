@@ -1,0 +1,6 @@
+{
+  "name": "Fragrance Loft",
+  "description": "Premium luxury perfume homepage redesign for Fragrance Loft, featuring elegant motion, high-end typography, and custom curated fragrance collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

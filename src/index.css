@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --font-accent: 'Cormorant Garamond', serif;
+  
+  --color-gold-50: #fbf8f3;
+  --color-gold-100: #f4ebd9;
+  --color-gold-200: #e7d3af;
+  --color-gold-300: #d3b47f;
+  --color-gold-400: #bf9552;
+  --color-gold-500: #ab7933;
+  --color-gold-600: #8c6026;
+  --color-gold-700: #6d471d;
+  --color-gold-800: #4e3015;
+  --color-gold-900: #331f0e;
+  
+  --color-luxury-cream: #F5F2ED;
+  --color-luxury-black: #1A1A1A;
+  --color-luxury-gray-light: #EAE7E2;
+  --color-luxury-gray-dark: #D4D1CC;
+}
+
+@layer utilities {
+  @keyframes subtleZoom {
+    0% { transform: scale(1.03); }
+    100% { transform: scale(1.08); }
+  }
+  @keyframes scaleIn {
+    0% { transform: scale(0.96); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  
+  .animate-subtleZoom {
+    animation: subtleZoom 25s ease-in-out infinite alternate;
+  }
+  
+  .animate-scaleIn {
+    animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .bg-radial-vignette {
+    background: radial-gradient(circle, transparent 20%, #0c0c0c 90%);
+  }
+}
