@@ -1,0 +1,433 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} | Fragrance Loft{% endblock %}
+
+{% block head %}
+<style>
+    .product-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+    }
+
+    @media (max-width: 900px) {
+        .product-container {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-container {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    /* Left Gallery */
+    .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        background-color: var(--color-bg-light);
+        object-fit: contain;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .thumbnails {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .thumbnail {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        background-color: var(--color-bg-light);
+        cursor: pointer;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        transition: border-color 0.3s;
+    }
+
+    .thumbnail:hover, .thumbnail.active {
+        border-color: #0A1128; /* Navy */
+    }
+
+    /* Right Purchase Box */
+    .purchase-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .category-tag {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-text-secondary);
+        margin-bottom: 10px;
+    }
+
+    .product-title {
+        font-family: var(--font-serif);
+        font-size: 3rem;
+        color: #0A1128; /* Navy */
+        line-height: 1.1;
+        margin-bottom: 20px;
+    }
+
+    .price-box {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        font-family: var(--font-sans);
+    }
+
+    .price-old {
+        font-size: 1.2rem;
+        color: var(--color-text-secondary);
+        text-decoration: line-through;
+    }
+
+    .price-current {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #0A1128;
+    }
+
+    .control-label {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 10px;
+        display: block;
+        color: #0A1128;
+        font-weight: 600;
+    }
+
+    /* Size Selector */
+    .size-selector {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .size-pill {
+        padding: 12px 25px;
+        border: 1px solid #0A1128;
+        border-radius: 50px;
+        background: transparent;
+        color: #0A1128;
+        cursor: pointer;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        transition: all 0.3s;
+    }
+
+    .size-pill.active {
+        background-color: #0A1128;
+        color: white;
+    }
+
+    /* Qty Selector */
+    .qty-selector {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        width: fit-content;
+        margin-bottom: 30px;
+    }
+
+    .qty-btn {
+        padding: 15px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        color: #0A1128;
+    }
+
+    .qty-input {
+        width: 50px;
+        text-align: center;
+        border: none;
+        font-family: var(--font-sans);
+        font-size: 16px;
+        font-weight: 600;
+        color: #0A1128;
+        pointer-events: none;
+    }
+
+    /* Actions */
+    .action-group {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .btn-add {
+        width: 100%;
+        padding: 18px;
+        background-color: #0A1128;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: opacity 0.3s;
+    }
+
+    .btn-buy {
+        width: 100%;
+        padding: 18px;
+        background-color: #D4AF37; /* Gold */
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: opacity 0.3s;
+    }
+
+    .btn-add:hover, .btn-buy:hover {
+        opacity: 0.9;
+    }
+
+    /* Badges */
+    .badges {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #eee;
+    }
+
+    .badge-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .badge-icon {
+        color: #D4AF37;
+    }
+
+    .badge-text {
+        font-size: 14px;
+        color: #0A1128;
+        font-weight: 500;
+    }
+
+    /* Accordion */
+    .accordion {
+        border-top: 1px solid #eee;
+    }
+
+    .accordion-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #0A1128;
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+
+    .accordion-inner {
+        padding-bottom: 20px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="product-container">
+    <!-- Left Gallery -->
+    <div class="gallery">
+        <img loading="lazy" src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" class="main-image" id="main-image">
+        <div class="thumbnails">
+            <!-- 4 Clickable Thumbnails -->
+            <img loading="lazy" src="{{ url_for('static', filename=product.image) }}" class="thumbnail active" onclick="swapImage(this, '{{ url_for('static', filename=product.image) }}')">
+            <img loading="lazy" src="{{ url_for('static', filename=product.image) }}" class="thumbnail" onclick="swapImage(this, '{{ url_for('static', filename=product.image) }}')">
+            <img loading="lazy" src="{{ url_for('static', filename=product.image) }}" class="thumbnail" onclick="swapImage(this, '{{ url_for('static', filename=product.image) }}')">
+            <img loading="lazy" src="{{ url_for('static', filename=product.image) }}" class="thumbnail" onclick="swapImage(this, '{{ url_for('static', filename=product.image) }}')">
+        </div>
+    </div>
+
+    <!-- Right Purchase Box -->
+    <div class="purchase-box">
+        <div class="category-tag">{{ product.category }} • Extrait de Parfum</div>
+        <h1 class="product-title">{{ product.name }}</h1>
+        
+        <div class="price-box">
+            <span class="price-old" id="price-old">Rs. {{ "{:,.0f}".format(product.price50 + 2000) }}</span>
+            <span class="price-current" id="price-current">Rs. {{ "{:,.0f}".format(product.price50) }}</span>
+        </div>
+
+        <span class="control-label">Size</span>
+        <div class="size-selector">
+            <button class="size-pill active" data-size="50 ML" data-price="{{ product.price50 }}" data-old="{{ product.price50 + 2000 }}">50 ML</button>
+            <button class="size-pill" data-size="100 ML" data-price="{{ product.price100 }}" data-old="{{ product.price100 + 2000 }}">100 ML</button>
+        </div>
+
+        <span class="control-label">Quantity</span>
+        <div class="qty-selector">
+            <button class="qty-btn" id="qty-minus">-</button>
+            <input type="text" class="qty-input" id="qty-input" value="1" readonly>
+            <button class="qty-btn" id="qty-plus">+</button>
+        </div>
+
+        <div class="action-group">
+            <button class="btn-add" id="add-to-cart-btn">Add To Cart</button>
+            <button class="btn-buy" id="buy-now-btn">Buy Now</button>
+        </div>
+
+        <!-- Badges -->
+        <div class="badges">
+            <div class="badge-item">
+                <i data-lucide="shield-check" class="badge-icon"></i>
+                <span class="badge-text">100% Original Authenticity Guaranteed</span>
+            </div>
+            <div class="badge-item">
+                <i data-lucide="clock" class="badge-icon"></i>
+                <span class="badge-text">12h+ Extreme Longevity</span>
+            </div>
+            <div class="badge-item">
+                <i data-lucide="truck" class="badge-icon"></i>
+                <span class="badge-text">Express Delivery Nationwide</span>
+            </div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="accordion">
+            <button class="accordion-header">
+                Product Details
+                <i data-lucide="chevron-down" width="16" height="16"></i>
+            </button>
+            <div class="accordion-content">
+                <div class="accordion-inner">
+                    <p style="margin-bottom: 10px;">{{ product.description }}</p>
+                    <p><strong>Top Notes:</strong> Bergamot, Saffron</p>
+                    <p><strong>Heart Notes:</strong> Rose, Orchid</p>
+                    <p><strong>Base Notes:</strong> Amber, Vanilla, Musk</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function swapImage(element, src) {
+        document.getElementById('main-image').src = src;
+        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const productId = '{{ product.id }}';
+        
+        // Size Selection
+        const sizePills = document.querySelectorAll('.size-pill');
+        const priceCurrent = document.getElementById('price-current');
+        const priceOld = document.getElementById('price-old');
+        let selectedSize = '50 ML';
+
+        sizePills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                sizePills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                selectedSize = pill.getAttribute('data-size');
+                
+                const p = parseInt(pill.getAttribute('data-price'));
+                const po = parseInt(pill.getAttribute('data-old'));
+                priceCurrent.innerText = 'Rs. ' + p.toLocaleString();
+                priceOld.innerText = 'Rs. ' + po.toLocaleString();
+            });
+        });
+
+        // Quantity Stepper
+        const qtyMinus = document.getElementById('qty-minus');
+        const qtyPlus = document.getElementById('qty-plus');
+        const qtyInput = document.getElementById('qty-input');
+
+        qtyMinus.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value);
+            if (val > 1) qtyInput.value = val - 1;
+        });
+
+        qtyPlus.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value);
+            qtyInput.value = val + 1;
+        });
+
+        // Add to Cart / Buy Now
+        const addBtn = document.getElementById('add-to-cart-btn');
+        const buyBtn = document.getElementById('buy-now-btn');
+
+        addBtn.addEventListener('click', () => {
+            const qty = parseInt(qtyInput.value);
+            if(window.addToCart) {
+                window.addToCart(productId, selectedSize, qty);
+            }
+        });
+
+        buyBtn.addEventListener('click', () => {
+            const qty = parseInt(qtyInput.value);
+            if(window.addToCart) {
+                window.addToCart(productId, selectedSize, qty);
+                const drawer = document.getElementById('cart-drawer');
+                const overlay = document.getElementById('cart-overlay');
+                if(drawer) drawer.classList.add('active');
+                if(overlay) overlay.classList.add('active');
+            }
+        });
+
+        // Accordion
+        const accordionHeader = document.querySelector('.accordion-header');
+        accordionHeader.addEventListener('click', function() {
+            const content = this.nextElementSibling;
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    });
+</script>
+{% endblock %}

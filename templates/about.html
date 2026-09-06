@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block title %}About Us | Fragrance Loft{% endblock %}
+
+{% block head %}
+<style>
+    /* Section 1: Editorial Hero */
+    .editorial-hero { padding: 150px 5% 100px; text-align: center; background-color: var(--color-white); }
+    .editorial-hero h1 { font-family: var(--font-serif); font-size: clamp(3rem, 6vw, 5rem); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; line-height: 1.2; color: #0A1128; }
+    .editorial-hero p { font-family: var(--font-sans); font-size: 13px; color: #0A1128; max-width: 600px; margin: 0 auto; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+    /* Section 2: The Process (Horizontal Swipe Carousel) */
+    .process-section { padding: 60px 0 100px 5%; background-color: #FAF9F6; }
+    .process-header { margin-bottom: 40px; }
+    .process-header h2 { font-family: var(--font-serif); font-size: 2.5rem; color: #0A1128; text-transform: uppercase; letter-spacing: 0.05em; }
+    .process-carousel {
+        display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-right: 5%;
+    }
+    .process-carousel::-webkit-scrollbar { display: none; }
+    .process-card {
+        flex: 0 0 350px; scroll-snap-align: start; position: relative;
+    }
+    @media (max-width: 768px) {
+        .process-card { flex: 0 0 85%; }
+    }
+    .process-card img {
+        width: 100%; height: 450px; object-fit: cover;
+    }
+    .process-card-content {
+        position: absolute; bottom: 20px; left: 20px; color: #FFFFFF;
+    }
+    .process-card-content h3 { font-family: var(--font-serif); font-size: 1.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; color: #FFFFFF;}
+    .process-card-content p { font-family: var(--font-sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #D4AF37; }
+
+    /* Section 3: Contact Us (Split Aesthetic Block) */
+    .contact-section { display: flex; flex-wrap: wrap; background-color: #0A1128; color: #FFFFFF; }
+    .contact-info, .contact-form-container { flex: 1 1 500px; padding: 100px 8%; }
+    .contact-info h2 { font-family: var(--font-serif); font-size: 3.5rem; text-transform: uppercase; margin-bottom: 30px; color: #FFFFFF; }
+    .contact-info p { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.1em; margin-bottom: 20px; color: #D4AF37; text-transform: uppercase;}
+    .contact-info a { display: block; font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 10px; transition: color 0.3s; }
+    .contact-info a:hover { color: #D4AF37; }
+    
+    .contact-form { display: flex; flex-direction: column; gap: 40px; margin-top: 40px; }
+    .input-minimal {
+        background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.3);
+        padding: 15px 0; color: #FFFFFF; font-family: var(--font-sans); font-size: 14px; outline: none; transition: border-color 0.3s;
+    }
+    .input-minimal:focus { border-bottom-color: #D4AF37; }
+    .input-minimal::placeholder { color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; }
+    
+    .btn-submit {
+        background: transparent; color: #FFFFFF; border: 1px solid #FFFFFF; padding: 15px 30px;
+        font-family: var(--font-sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; transition: all 0.3s; align-self: flex-start;
+    }
+    .btn-submit:hover { background: #FFFFFF; color: #0A1128; }
+
+    /* Section 4: House Policies (Interactive Accordion) */
+    .policies-section { padding: 100px 5%; max-width: 800px; margin: 0 auto; }
+    .policies-header { text-align: center; margin-bottom: 60px; }
+    .policies-header h2 { font-family: var(--font-serif); font-size: 2.5rem; color: #0A1128; text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    .policy-accordion { border-bottom: 1px solid #EEEEEE; }
+    .accordion-header {
+        width: 100%; background: none; border: none; padding: 25px 0; display: flex; justify-content: space-between; align-items: center;
+        font-family: var(--font-sans); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #0A1128; cursor: pointer;
+    }
+    .accordion-body {
+        max-height: 0; overflow: hidden; transition: max-height 0.4s ease; font-family: var(--font-sans); font-size: 14px; color: #666666; line-height: 1.8;
+    }
+    .accordion-body p { padding-bottom: 25px; }
+    .accordion-header i { transition: transform 0.3s; color: #D4AF37; }
+    .accordion-header.active i { transform: rotate(180deg); }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Section 1: Aesthetic Editorial Hero -->
+    <section class="editorial-hero" style="position: relative; height: 60vh; min-height: 400px; display: flex; align-items: center; justify-content: center; background-image: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 17, 40, 0.6), rgba(10, 17, 40, 0.9)); z-index: 1;"></div>
+        <div style="position: relative; z-index: 2; text-align: center; color: #FFFFFF; padding: 0 20px;">
+            <span style="font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin-bottom: 15px; display: block;">Our Story</span>
+            <h1 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5rem); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; line-height: 1.1;">The Heritage</h1>
+            <p style="font-family: 'Montserrat', sans-serif; font-size: 14px; color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; letter-spacing: 0.05em; font-weight: 300;">Redefining South Asian Luxury through uncompromising craftsmanship and rare botanical sourcing.</p>
+        </div>
+    </section>
+
+    <!-- Section 2: The Process (Horizontal Swipe Carousel) -->
+    <section class="process-section">
+        <div class="process-header">
+            <h2>The Process</h2>
+        </div>
+        <div class="process-carousel">
+            <div class="process-card">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80" alt="Extraction">
+                <div class="process-card-content">
+                    <h3>Extraction</h3>
+                    <p>Traditional Methods</p>
+                </div>
+            </div>
+            <div class="process-card">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=600&q=80" alt="Sourcing">
+                <div class="process-card-content">
+                    <h3>Sourcing</h3>
+                    <p>Rare Botanicals</p>
+                </div>
+            </div>
+            <div class="process-card">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Craftsmanship">
+                <div class="process-card-content">
+                    <h3>Craftsmanship</h3>
+                    <p>Artisanal Blending</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Contact Us (Split Aesthetic Block) -->
+    <section class="contact-section" id="contact">
+        <div class="contact-info">
+            <h2>Contact Us</h2>
+            <p>Connect with the Maison</p>
+            <a href="mailto:concierge@fragranceloft.pk">concierge@fragranceloft.pk</a>
+            <a href="tel:+923001234567">+92 300 123 4567</a>
+        </div>
+        <div class="contact-form-container">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent!');">
+                <input type="text" class="input-minimal" placeholder="Your Name" required>
+                <input type="email" class="input-minimal" placeholder="Your Email" required>
+                <textarea class="input-minimal" placeholder="Your Message" rows="3" required></textarea>
+                <button type="submit" class="btn-submit">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Section 4: House Policies (Interactive Accordion) -->
+    <section class="policies-section">
+        <div class="policies-header">
+            <h2>House Policies</h2>
+        </div>
+        
+        <div class="policy-accordion">
+            <button class="accordion-header">Shipping Policy <i data-lucide="chevron-down"></i></button>
+            <div class="accordion-body">
+                <p>Complimentary nationwide shipping is provided on all orders exceeding Rs. 5,000. Orders are typically processed and dispatched within 24-48 business hours. You will receive a tracking link via email once your order has left our facility.</p>
+            </div>
+        </div>
+        
+        <div class="policy-accordion">
+            <button class="accordion-header">Refund & Exchange Policy <i data-lucide="chevron-down"></i></button>
+            <div class="accordion-body">
+                <p>We stand behind the quality of our craftsmanship. If you are not entirely satisfied, you may initiate a return or exchange within 15 days of receipt. The product must be unused and in its original, sealed packaging. Please contact our concierge to initiate the process.</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const accordions = document.querySelectorAll('.accordion-header');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const body = this.nextElementSibling;
+                if (body.style.maxHeight) {
+                    body.style.maxHeight = null;
+                } else {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

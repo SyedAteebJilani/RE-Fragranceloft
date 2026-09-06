@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}For Unisex | Fragrance Loft{% endblock %}
+{% block head %}
+<style>
+    .category-hero { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; height: 40vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--color-white); text-align: center; }
+    .category-hero h1 { font-size: 3.5rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .category-container { padding: 40px 5%; max-width: 1400px; margin: 0 auto; }
+    .advanced-filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 20px; background-color: var(--color-bg-light); border: 1px solid var(--color-border); margin-bottom: 40px; gap: 20px; }
+    .filter-group { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .filter-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-secondary); font-weight: 600; }
+    .filter-select { padding: 10px; border: 1px solid var(--color-border); font-family: var(--font-sans); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; outline: none; background: var(--color-white); cursor: pointer; }
+</style>
+{% endblock %}
+{% block content %}
+    <section class="category-hero">
+        <h1>Unisex</h1>
+        <p style="font-size: 14px; font-weight: 300; letter-spacing: 0.05em;">Perfectly balanced formulations that transcend boundaries.</p>
+    </section>
+    
+    <section class="category-container">
+        <div class="advanced-filter-bar">
+            <div class="filter-group">
+                <span class="filter-label">Filter By:</span>
+                <select class="filter-select advanced-filter" data-type="category">
+                    <option value="all">All Categories</option>
+                    <option value="signature">Signature</option>
+                    <option value="exclusif">Exclusif</option>
+                    <option value="prive">Prive</option>
+                    <option value="special blends">Special Blends</option>
+                    <option value="own creations">Own Creations</option>
+                </select>
+                <select class="filter-select advanced-filter" data-type="occasion">
+                    <option value="all">All Occasions</option>
+                    <option value="formal">Formal</option>
+                    <option value="casual">Casual</option>
+                    <option value="gym">Gym</option>
+                    <option value="special occasions">Special</option>
+                </select>
+                <select class="filter-select advanced-filter" data-type="season">
+                    <option value="all">All Seasons</option>
+                    <option value="fall">Fall</option>
+                    <option value="spring">Spring</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Sort:</span>
+                <select class="filter-select" id="sort-select">
+                    <option value="default">Featured</option>
+                    <option value="relevant">Most relevant</option>
+                    <option value="best-selling">Best selling</option>
+                    <option value="alpha-asc">Alphabetically, A-Z</option>
+                    <option value="alpha-desc">Alphabetically, Z-A</option>
+                    <option value="price-low">Price, low to high</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="product-grid" id="category-product-grid" data-category="unisex">
+            <p style="text-align: center; color: var(--color-text-secondary); grid-column: 1 / -1;">Products will load here.</p>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,20 @@
+[
+    {
+        "name": "John Doe",
+        "phone": "03001234567",
+        "address": "123 Luxury Lane, Lahore",
+        "payment_method": "COD",
+        "items": [
+            {
+                "id": "prod_001",
+                "name": "Velvet Musk",
+                "price": 7500,
+                "qty": 1
+            }
+        ],
+        "total": 7500,
+        "status": "Pending",
+        "order_id": "b4ead073-950e-498e-b572-1f3af1c74621",
+        "timestamp": "2026-09-01 20:04:13"
+    }
+]

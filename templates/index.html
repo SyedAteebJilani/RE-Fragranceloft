@@ -1,0 +1,373 @@
+{% extends 'base.html' %}
+
+{% block title %}Fragrance Loft - Maison de Parfum{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<style>
+    /* Fragrance Loft Palette & Typography */
+    :root {
+        --color-navy: #0A1128;
+        --color-gold: #D4AF37;
+        --color-cream: #FAF9F6;
+        --color-black: #000000;
+        --color-white: #FFFFFF;
+        
+        --font-serif: 'Cormorant Garamond', serif;
+        --font-sans: 'Montserrat', sans-serif;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: var(--color-black);
+        background-color: var(--color-cream);
+        margin: 0;
+        padding: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-serif);
+        color: var(--color-navy);
+    }
+
+    /* Hero Carousel */
+    .hero-slider { width: 100%; height: 100vh; position: relative; }
+    .swiper-slide-bg {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background-size: cover; background-position: center; z-index: -2;
+    }
+    .swiper-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to bottom, rgba(10, 17, 40, 0.4), rgba(10, 17, 40, 0.8)); z-index: -1;
+    }
+    .hero-content {
+        height: 100%; display: flex; flex-direction: column; justify-content: center;
+        align-items: center; text-align: center; color: var(--color-white); padding: 0 20px;
+    }
+    .hero-title { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-white); }
+    .hero-desc { font-size: 1.2rem; margin-bottom: 30px; max-width: 600px; font-weight: 300; letter-spacing: 0.05em; }
+    
+    .btn-gold {
+        background-color: var(--color-gold); color: var(--color-navy);
+        padding: 15px 30px; text-decoration: none; font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.1em; transition: background-color 0.3s;
+    }
+    .btn-gold:hover { background-color: #b5952f; }
+
+    /* Section Headers */
+    .section-header { text-align: center; padding: 80px 20px 40px; }
+    .section-header h2 { font-size: 2.5rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .section-header p { font-family: var(--font-sans); color: var(--color-navy); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.9rem; font-weight: 600; }
+
+    /* Featured Collection (Tabs & Grid) */
+    .featured-section { background-color: var(--color-white); padding-bottom: 80px; }
+    .tabs-container { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .tab-btn {
+        background-color: var(--color-white);
+        color: var(--color-navy);
+        border: 2px solid var(--color-navy);
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        opacity: 1;
+    }
+    .tab-btn.active {
+        background-color: var(--color-navy);
+        color: var(--color-white);
+    }
+    
+    .products-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 40px; max-width: 1400px; margin: 0 auto; padding: 0 20px;
+    }
+    .product-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .product-image { width: 100%; aspect-ratio: 3/4; object-fit: cover; margin-bottom: 20px; }
+    .product-title { font-size: 1.5rem; margin-bottom: 10px; color: var(--color-navy); font-family: var(--font-serif); text-transform: uppercase;}
+    .product-price { font-family: var(--font-sans); color: var(--color-gold); font-weight: 600; margin-bottom: 20px; }
+    .btn-outline {
+        border: 1px solid var(--color-navy); color: var(--color-navy); padding: 10px 20px;
+        text-decoration: none; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em; transition: all 0.3s;
+    }
+    .btn-outline:hover { background-color: var(--color-navy); color: var(--color-white); }
+
+    /* Find Your Perfect Match (3-col Banner) */
+    .match-section { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+    .match-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-banner {
+        position: relative; height: 350px; display: flex; align-items: center; justify-content: center;
+        text-decoration: none; color: var(--color-white); overflow: hidden;
+    }
+    .match-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 0.5s; }
+    .match-banner::before { content: ''; position: absolute; inset: 0; background: rgba(10, 17, 40, 0.5); z-index: -1; }
+    .match-banner:hover img { transform: scale(1.05); }
+    .match-banner h3 { font-size: 2rem; color: var(--color-white); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* Why Fragrance Loft */
+    .why-section { background-color: var(--color-navy); color: var(--color-white); display: flex; align-items: center; }
+    .why-text { flex: 1; padding: 10%; }
+    .why-text h2 { color: var(--color-gold); font-size: 3rem; margin-bottom: 30px; text-transform: uppercase; }
+    .why-text p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px; font-weight: 300; }
+    .why-image { flex: 1; height: 600px; }
+    .why-image img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    @media (max-width: 900px) { 
+        .why-section { flex-direction: column; } 
+        .why-text { padding: 30px 15px 10px 15px; } 
+        .why-image { width: 100%; height: auto; padding: 0 15px 30px 15px; }
+    }
+
+    /* Shop by Gender */
+    .gender-section { padding-bottom: 80px; }
+    .gender-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    @media (max-width: 900px) { .gender-grid { grid-template-columns: 1fr; } }
+    .gender-card { position: relative; height: 500px; display: block; overflow: hidden; }
+    .gender-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+    .gender-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 17, 40, 0.8), transparent); }
+    .gender-card:hover img { transform: scale(1.05); }
+    .gender-content { position: absolute; bottom: 30px; left: 0; width: 100%; text-align: center; z-index: 1; }
+    .gender-content h3 { color: var(--color-white); font-size: 1.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .gender-content span { color: var(--color-gold); font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.2em; }
+    
+    /* New Sections */
+    .trust-badges { background-color: var(--color-navy); padding: 20px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+    .trust-grid { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 20px; padding: 0 20px; align-items: center; justify-content: space-between; }
+    .trust-grid::-webkit-scrollbar { display: none; }
+    .trust-item { display: flex; flex-direction: row; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .trust-icon { color: var(--color-gold); }
+    .trust-text { font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-white); white-space: nowrap; }
+    
+    .reviews-section { padding: 80px 20px; background-color: var(--color-bg-alt); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    @media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr; } }
+    .review-card { background: var(--color-white); padding: 40px; text-align: center; border: 1px solid var(--color-border); }
+    .review-stars { color: var(--color-gold); margin-bottom: 20px; display: flex; justify-content: center; gap: 5px; }
+    .review-text { font-family: var(--font-serif); font-size: 1.2rem; font-style: italic; color: var(--color-navy); margin-bottom: 20px; line-height: 1.6; }
+    .review-author { font-family: var(--font-sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-secondary); font-weight: 600; }
+    
+    .newsletter-section { padding: 100px 20px; background-color: var(--color-navy); color: var(--color-white); text-align: center; }
+    .newsletter-container { max-width: 600px; margin: 0 auto; }
+    .newsletter-container h2 { color: var(--color-white); font-size: 2.5rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .newsletter-container p { font-family: var(--font-sans); font-size: 14px; margin-bottom: 30px; font-weight: 300; letter-spacing: 0.05em; color: rgba(255,255,255,0.8); }
+    .newsletter-form { display: flex; gap: 10px; }
+    @media (max-width: 600px) { .newsletter-form { flex-direction: column; } }
+    .newsletter-input { flex-grow: 1; padding: 15px 20px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: var(--color-white); font-family: var(--font-sans); font-size: 14px; outline: none; }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.5); }
+    .newsletter-btn { padding: 15px 30px; background: var(--color-white); color: var(--color-navy); border: none; font-family: var(--font-sans); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; transition: background 0.3s; }
+    .newsletter-btn:hover { background: var(--color-gold); color: var(--color-white); }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Slider -->
+    <section class="hero-slider swiper" id="heroSwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="swiper-slide-bg" style="background-image: url('{{ url_for('static', filename='images/Hero/hero_1.jpg') }}');"></div>
+                <div class="swiper-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">The Essence of Masculinity</h1>
+                    <p class="hero-desc">Discover our bold, commanding fragrances crafted for the modern gentleman.</p>
+                    <a href="{{ url_for('men') }}" class="btn-gold">Shop For Men</a>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="swiper-slide-bg" style="background-image: url('{{ url_for('static', filename='images/Hero/hero_2.jpg') }}');"></div>
+                <div class="swiper-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Timeless Elegance</h1>
+                    <p class="hero-desc">Indulge in exquisite bouquets that define grace and sophistication.</p>
+                    <a href="{{ url_for('women') }}" class="btn-gold">Shop For Women</a>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="swiper-slide-bg" style="background-image: url('{{ url_for('static', filename='images/Hero/hero_3.jpg') }}');"></div>
+                <div class="swiper-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Beyond Boundaries</h1>
+                    <p class="hero-desc">Universal aromas that transcend gender, created for the true connoisseur.</p>
+                    <a href="{{ url_for('unisex') }}" class="btn-gold">Shop Unisex</a>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="featured-section">
+        <div class="section-header">
+            <h2>Featured Collection</h2>
+            <p>Hand-picked for Excellence</p>
+        </div>
+        <div class="tabs-container">
+            <button class="tab-btn active" data-filter="Best Selling">Best Selling</button>
+            <button class="tab-btn" data-filter="Exclusif">Exclusif</button>
+            <button class="tab-btn" data-filter="Prive">Privé</button>
+        </div>
+        <div class="products-grid" id="featured-products-grid">
+            <!-- Dynamic products injected here -->
+            <p style="text-align: center; grid-column: 1 / -1; color: var(--color-navy);">Loading curated selection...</p>
+        </div>
+    </section>
+
+    <!-- Find Your Perfect Match -->
+    <section class="match-section">
+        <div class="section-header">
+            <h2>Find Your Perfect Match</h2>
+            <p>Curated by Occasion</p>
+        </div>
+        <div class="match-grid">
+            <a href="{{ url_for('unisex') }}?occasion=Formal" class="match-banner">
+                <img loading="lazy" src="{{ url_for('static', filename='images/men_perfume_10.jpeg') }}" alt="Formal">
+                <h3>Formal</h3>
+            </a>
+            <a href="{{ url_for('unisex') }}?occasion=Casual" class="match-banner">
+                <img loading="lazy" src="{{ url_for('static', filename='images/women_perfume_10.jpeg') }}" alt="Casual">
+                <h3>Casual</h3>
+            </a>
+            <a href="{{ url_for('unisex') }}?occasion=Gym" class="match-banner">
+                <img loading="lazy" src="{{ url_for('static', filename='images/unisex_perfume_10.jpeg') }}" alt="Active">
+                <h3>Active</h3>
+            </a>
+        </div>
+    </section>
+
+    <!-- Why Fragrance Loft -->
+    <section class="why-section">
+        <div class="why-text">
+            <h2>Why Fragrance Loft?</h2>
+            <p>At Fragrance Loft, we believe that luxury is not just a label; it is an experience. We curate the most exquisite, artisanal scents from around the globe, ensuring that every bottle tells a unique story.</p>
+            <p>Our commitment to quality means we source only the finest raw materials, blending traditional craftsmanship with contemporary flair. Discover a world where every note resonates with elegance and every spray is a journey into the extraordinary.</p>
+            <a href="{{ url_for('about') }}" class="btn-gold">Our Philosophy</a>
+        </div>
+        <div class="why-image">
+            <img loading="lazy" src="{{ url_for('static', filename='images/unisex_perfume_1.jpeg') }}" alt="Luxury Perfume">
+        </div>
+    </section>
+
+    <!-- Shop By Gender -->
+    <section class="gender-section">
+        <div class="section-header">
+            <h2>Shop By Category</h2>
+            <p>Discover Your Signature</p>
+        </div>
+        <div class="gender-grid">
+            <a href="{{ url_for('men') }}" class="gender-card">
+                <img loading="lazy" src="{{ url_for('static', filename='images/men_perfume_1.jpeg') }}" alt="Men's Collection">
+                <div class="gender-content">
+                    <h3>Pour Homme</h3>
+                    <span>Explore</span>
+                </div>
+            </a>
+            <a href="{{ url_for('women') }}" class="gender-card">
+                <img loading="lazy" src="{{ url_for('static', filename='images/women_perfume_1.jpeg') }}" alt="Women's Collection">
+                <div class="gender-content">
+                    <h3>Pour Femme</h3>
+                    <span>Explore</span>
+                </div>
+            </a>
+            <a href="{{ url_for('unisex') }}" class="gender-card">
+                <img loading="lazy" src="{{ url_for('static', filename='images/unisex_perfume_4.jpeg') }}" alt="Unisex Collection">
+                <div class="gender-content">
+                    <h3>Unisex</h3>
+                    <span>Explore</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="trust-grid">
+            <div class="trust-item">
+                <i data-lucide="refresh-cw" width="32" height="32" class="trust-icon"></i>
+                <span class="trust-text">15 Days Exchange</span>
+            </div>
+            <div class="trust-item">
+                <i data-lucide="truck" width="32" height="32" class="trust-icon"></i>
+                <span class="trust-text">Free Shipping Nationwide</span>
+            </div>
+            <div class="trust-item">
+                <i data-lucide="shield-check" width="32" height="32" class="trust-icon"></i>
+                <span class="trust-text">100% Authentic</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section">
+        <div class="section-header">
+            <h2>The Fragrance Loft Experience</h2>
+            <p>Words from our Patrons</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                </div>
+                <p class="review-text">"Absolutely magnificent. The unboxing experience itself is pure luxury, and the sillage lasts for over 12 hours. A true masterpiece."</p>
+                <span class="review-author">- Sarah M.</span>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                </div>
+                <p class="review-text">"I have tried many niche brands, but Fragrance Loft's Exclusif collection stands out. The blending is flawless and incredibly unique."</p>
+                <span class="review-author">- Ali K.</span>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                    <i data-lucide="star" fill="currentColor" width="16" height="16"></i>
+                </div>
+                <p class="review-text">"The customer service was impeccable. Free shipping was prompt and the fragrance exceeded all my expectations. Highly recommended!"</p>
+                <span class="review-author">- Zainab R.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscribe -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2>Join the Inner Circle</h2>
+            <p>Subscribe to receive exclusive access to limited editions, private sales, and new releases.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                <input type="email" placeholder="Enter your email address" class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+    const swiper = new Swiper('.swiper', {
+        loop: true, 
+        autoplay: { delay: 5000, disableOnInteraction: false },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        effect: 'slide'
+    });
+</script>
+{% endblock %}

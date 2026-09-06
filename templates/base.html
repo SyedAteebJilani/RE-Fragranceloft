@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fragrance Loft - Maison de Parfum{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Global CSS (Sprint 1) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Unified Sticky Header -->
+    <div id="header-wrapper" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; transition: transform 0.3s ease-in-out; background: var(--color-white);">
+        <div id="announcement-bar" class="announcement-bar"><span id="announcement-text">Free Delivery on Orders Above Rs. 5,000</span></div>
+
+        <!-- Header / Navbar -->
+        <header class="navbar" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <!-- LEFT: Mobile Menu (Hidden on desktop via CSS) -->
+            <button class="nav-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" style="margin-right: auto;">
+                <i data-lucide="menu" width="24" height="24"></i>
+            </button>
+
+            <div class="nav-links" style="margin-right: auto;">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="{{ url_for('men') }}">For Men</a>
+                <a href="{{ url_for('women') }}">For Women</a>
+                <a href="{{ url_for('unisex') }}">For Unisex</a>
+                <a href="{{ url_for('about') }}#contact">Contact Us</a>
+            </div>
+            
+            <!-- CENTER: Logo -->
+            <div class="navbar-logo" style="margin: 0 auto; text-align: center;">
+                <a href="{{ url_for('index') }}" style="text-decoration: none;">
+                    <span class="logo-title" style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: #0A1128; letter-spacing: 0.1em; text-transform: uppercase; display: block;">Fragrance Loft</span>
+                    <span class="logo-subtitle" style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; display: block; margin-top: 2px;">Maison de Parfum</span>
+                </a>
+            </div>
+            
+            <!-- RIGHT: Search & Cart -->
+            <div class="nav-actions" style="margin-left: auto; display: flex; gap: 15px;">
+                <button class="nav-icon" id="search-trigger" aria-label="Search">
+                    <i data-lucide="search" width="20" height="20"></i>
+                </button>
+                <button class="nav-icon" id="cart-trigger-btn" aria-label="Cart">
+                    <i data-lucide="shopping-bag" width="20" height="20"></i>
+                    <span class="cart-counter" id="cart-count">0</span>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content Block -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="background-color: #000000; color: #FFFFFF;">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="navbar-logo" style="text-align: left; margin-bottom: 20px;">
+                    <a href="{{ url_for('index') }}" style="text-decoration: none;">
+                        <span class="logo-title" style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: #FFFFFF; letter-spacing: 0.1em; text-transform: uppercase; display: block;">Fragrance Loft</span>
+                        <span class="logo-subtitle" style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; display: block; margin-top: 2px;">Maison de Parfum</span>
+                    </a>
+                </div>
+                <p style="font-size: 13px; color: #FFFFFF; max-width: 250px;">
+                    Curating Pakistan's most exclusive olfactory masterpieces designed for uncompromising sillage.
+                </p>
+            </div>
+            
+            <div class="footer-col">
+                <h4 style="color: #FFFFFF;">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('men') }}" style="color: #FFFFFF;">For Men</a></li>
+                    <li><a href="{{ url_for('women') }}" style="color: #FFFFFF;">For Women</a></li>
+                    <li><a href="{{ url_for('unisex') }}" style="color: #FFFFFF;">For Unisex</a></li>
+                    <li><a href="{{ url_for('index') }}#best-sellers" style="color: #FFFFFF;">Best Sellers</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4 style="color: #FFFFFF;">Information</h4>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('about') }}" style="color: #FFFFFF;">About Us</a></li>
+                    <li><a href="{{ url_for('about') }}#contact" style="color: #FFFFFF;">Contact Us</a></li>
+                    <li><a href="#" style="color: #FFFFFF;">Shipping Policy</a></li>
+                    <li><a href="#" style="color: #FFFFFF;">Refund Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4 style="color: #FFFFFF;">Newsletter</h4>
+                <p style="font-size: 13px; color: #FFFFFF; margin-bottom: 15px;">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <!-- Placeholder for newsletter input -->
+                <div style="display: flex; gap: 10px;">
+                    <input type="email" placeholder="Enter your email" style="padding: 10px; border: 1px solid #FFFFFF; border-radius: var(--border-radius-btn); width: 100%; font-family: var(--font-sans); font-size: 12px; outline: none; background: transparent; color: #FFFFFF;">
+                    <button class="btn-primary" style="padding: 10px 15px; background: #FFFFFF; color: #000000; border: none;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom" style="border-top-color: rgba(255,255,255,0.2); color: #FFFFFF;">
+            <span>&copy; 2026 Fragrance Loft. All rights reserved.</span>
+            <div style="display: flex; gap: 15px;">
+                <i data-lucide="credit-card" width="20" height="20"></i>
+                <i data-lucide="truck" width="20" height="20"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <button class="close-search" id="close-search"><i data-lucide="x"></i></button>
+            <input type="text" id="search-input" placeholder="Search for your signature scent...">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <div class="mobile-menu-drawer" id="mobile-menu-drawer">
+        <div class="mobile-menu-header">
+            <h3>Menu</h3>
+            <button class="close-mobile-menu" id="close-mobile-menu"><i data-lucide="x"></i></button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('men') }}">For Men</a>
+            <a href="{{ url_for('women') }}">For Women</a>
+            <a href="{{ url_for('unisex') }}">For Unisex</a>
+            <a href="{{ url_for('about') }}#contact">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Sliding Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Items injected via JS -->
+            <p class="empty-cart-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <button class="btn-primary btn-full" id="checkout-btn">Checkout Securely</button>
+        </div>
+    </div>
+    
+    <style>
+        /* Cart & Search Overlays */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0,0,0,0.4);
+            z-index: 99998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-fast);
+        }
+        .search-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0,0,0,0.4);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-fast);
+        }
+        .cart-overlay.active, .search-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: var(--color-white);
+            z-index: 99999;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.active {
+            right: 0;
+        }
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 15px;
+        }
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            background-color: var(--color-bg-light);
+        }
+        .cart-item-details {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .cart-item-price {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 10px;
+        }
+        .cart-qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--color-border);
+            width: fit-content;
+            padding: 2px 10px;
+            border-radius: 4px;
+        }
+        .cart-qty-btn {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+        }
+        .cart-item-remove {
+            align-self: flex-start;
+            color: var(--color-text-secondary);
+            font-size: 12px;
+            text-decoration: underline;
+            margin-top: -5px;
+        }
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .search-container {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 600px;
+            background: var(--color-white);
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .close-search {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+        }
+        #search-input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid var(--color-border);
+            padding: 10px 0;
+            font-size: 1.2rem;
+            font-family: var(--font-sans);
+            outline: none;
+            margin-bottom: 20px;
+        }
+        .search-results {
+            max-height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        .search-result-item:hover {
+            background-color: var(--color-bg-light);
+        }
+        .search-result-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+        }
+    </style>
+
+    <!-- Global Scripts -->
+    <script>
+        lucide.createIcons();
+        window.ALL_PRODUCTS = {{ products | default([]) | tojson | safe }};
+    </script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>
